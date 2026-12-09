@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anton Molnar</title>
+<meta name="claude:search" content="A personal academic homepage for a mathematics PhD candidate, with research interests, an advisor link, a contact email and a list of papers with journal and arXiv links, and a talks list with a video link. The header pairs a portrait photo with a smaller inset photo of a cat. Beside the papers, a drawing of two triangulations of an octagon that share no diagonal steps through a Kneser-type graph, in pine green and berry inks, with a soft sage green header, a pale mauve talks band and a deep green footer. Also known as an academic website, researcher profile or personal math homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday academic: calm, precise, a little playful
+   IDEA a preprint printed on a risograph: two inks overprinting on white paper
+   PICTURE a portrait with the cat inset like a pinned print; an octagon walking through the Kneser graph of triangulations beside the papers
+   COLOUR botanical: sage header, white papers, pale mauve talks, deep pine footer; ink #15161a, pine #2a7353, berry #a8457f
+   TYPE STIX Two Text for name, headings and titles + Inter for text
+   LAYOUT laptop: photos left, name and details right, then papers with the drawing beside them, blue footer; phone: name, photos, details, papers, drawing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--ink:light-dark(#15161a,#ecebe6);--mut:light-dark(#585b63,#a6a8ae);--rule:light-dark(#e3e3e6,#2b2d34);--a:light-dark(#2a7353,#7fd1a8);--b:light-dark(#a8457f,#e79ac6);--band:light-dark(#24503d,#173528);--tint:light-dark(#f1f7ee,#171d19);--sun:light-dark(#cfeebf,#15251a);--hl:light-dark(#1f5a40,#a9e3c3);--frame:light-dark(#ffffff,#1c1d23);--disc:light-dark(#ecf8e5,#132017);--blush:light-dark(#f2e3ee,#24161f);--line:color-mix(in srgb,var(--ink) 16%,transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:var(--a);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:max-content;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 15px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.top{padding-top:18px;padding-bottom:18px;background:var(--sun);border-bottom:1px solid var(--line)}
+.tn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.home{font:600 19px/1.2 "STIX Two Text",Georgia,serif;color:var(--ink);text-decoration:none}
+.nl{display:flex;flex-wrap:wrap;gap:4px 22px}
+.nl a{color:var(--ink);text-decoration:none;padding:10px 0;font-weight:500}
+.nl a:hover{color:var(--a)}
+</style>
+<nav class="top band" aria-label="Main">
+  <div class="wrap tn">
+    <a class="home" href="#top">Anton Molnar</a>
+    <div class="nl"><a href="#papers">Papers</a><a href="#talks">Talks</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--sun)}
+.hero a{color:var(--hl)}
+.hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"ph nm" "ph info";column-gap:clamp(24px,5vw,80px);row-gap:20px;align-items:center}
+.nm{grid-area:nm;align-self:end;font-size:clamp(46px,7vw,78px);line-height:1.02}
+.ph{grid-area:ph;margin:0;position:relative;max-width:500px;width:100%;justify-self:center}
+.pics{position:relative;padding:0 15% 14% 0}
+.pics img{display:block;object-fit:cover;aspect-ratio:4/5;height:auto;border-radius:8px;background:var(--tint)}
+.me{width:100%;border:6px solid var(--frame)}
+.cat{position:absolute;right:0;bottom:0;width:42%;border:6px solid var(--frame);box-shadow:0 0 0 1px var(--line)}
+.ph figcaption{position:absolute;left:0;bottom:0;width:52%;font-size:14px;line-height:1.4;color:var(--mut)}
+.info{grid-area:info;align-self:start;display:grid;gap:22px}
+.role{margin:0;font-size:18px;line-height:1.5}
+.lead{margin:0;font:400 clamp(20px,2.2vw,24px)/1.4 "STIX Two Text",Georgia,serif;max-width:28em}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:baseline;padding-top:20px;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+#em{overflow-wrap:anywhere}
+@media(max-width:600px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"nm" "ph" "info"}.ph{max-width:420px}}
+</style>
+<header class="band hero">
+  <div class="wrap hg">
+    <h1 class="nm">Anton Molnar</h1>
+    <figure class="ph">
+      <div class="pics">
+        <img class="me" src="images/anton.jpg" width="800" height="1000" alt="Anton Molnar standing on a rocky summit with mountains behind">
+        <img class="cat" src="images/laszlo.jpg" width="560" height="700" alt="László the cat, with the tip of his tongue showing">
+      </div>
+      <figcaption>Me, and my cat László.</figcaption>
+    </figure>
+    <div class="info">
+      <p class="role">Fifth-year PhD candidate<br>Department of Mathematics, Emory University</p>
+      <p class="lead">My research interests are in extremal and probabilistic combinatorics as well as discrete geometry. In particular, I like problems with an extremal set theory flavor.</p>
+      <dl class="facts" id="contact">
+        <dt>Advisor</dt>
+        <dd><a href="https://pohoatza.wordpress.com/">Cosmin Pohoata</a></dd>
+        <dt>Email</dt>
+        <dd><a id="em" href="mailto:anton.molnar@emory.edu">anton.molnar@emory.edu</a><button class="btn" id="cp" type="button">Copy</button></dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<style>
+h2{font-size:clamp(30px,4vw,42px);line-height:1.05}
+.pw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(24px,5vw,80px)}
+.pw>h2{grid-column:1;margin-bottom:clamp(20px,3vw,32px)}
+.fg{margin:0;grid-column:2;grid-row:3 / span 2;align-self:center;justify-self:center;width:100%;max-width:380px}
+.fig{position:relative;aspect-ratio:1;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.d{stroke-width:3;stroke-linecap:round;fill:none}
+.c0{stroke:var(--a)}.c1{stroke:var(--b)}
+.disc{fill:var(--disc)}
+.pg{fill:none;stroke:var(--ink);stroke-width:2.25;stroke-linejoin:round}
+.vx{fill:var(--ink);stroke:var(--bg);stroke-width:3}
+.new{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dr .9s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media(max-width:860px){.pw{grid-template-columns:minmax(0,1fr)}.fg{grid-column:1;grid-row:auto;max-width:340px;margin-top:28px}}
+.pa{grid-column:1;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 20px;padding:clamp(20px,2.5vw,28px) 0;border-bottom:1px solid var(--rule)}
+.pw>h2+.pa{border-top:1px solid var(--rule)}
+.yr{font:600 21px/1.3 "STIX Two Text",Georgia,serif;color:var(--a);font-variant-numeric:tabular-nums}
+.pa h3{font-size:clamp(20px,2.2vw,23px);line-height:1.25}
+.pa h3 a{color:var(--ink);text-decoration:none}
+.pa h3 a:hover{color:var(--a);text-decoration:underline}
+.au{margin:6px 0 0}
+.au b{font-weight:600}
+.ve{margin:2px 0 0;color:var(--mut)}
+.st{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600;vertical-align:2px;white-space:nowrap}
+.st.pub{background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a)}
+.st.pre{background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--b)}
+.lk{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0 0}
+.lk a{font-weight:500;padding:8px 0}
+@media(max-width:600px){.pa{grid-template-columns:minmax(0,1fr)}.yr{font-size:17px}}
+</style>
+<section class="band" id="papers">
+  <div class="wrap pw">
+    <h2>Papers</h2>
+    <article class="pa">
+        <span class="yr">2026</span>
+        <div>
+          <h3><a href="https://link.springer.com/article/10.1007/s00373-026-03075-z">Representation and Dimension of Sparse Random Graphs</a></h3>
+          <p class="au"><b>Anton Molnar</b>, Vojtěch Rödl, Marcelo Sales, Mathias Schacht</p>
+          <p class="ve"><i>Graphs and Combinatorics</i> 42, Article 87 (2026)<span class="st pub">Published</span></p>
+          <p class="lk"><a href="https://link.springer.com/article/10.1007/s00373-026-03075-z">Journal</a><a href="https://doi.org/10.1007/s00373-026-03075-z">DOI</a></p>
+        </div>
+    </article>
+    <article class="pa">
+        <span class="yr">2026</span>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2604.21888">Kneser Graphs of Triangulations are Hamiltonian</a></h3>
+          <p class="au"><b>Anton Molnar</b>, Cosmin Pohoata, Michael Zheng</p>
+          <p class="ve">arXiv:2604.21888<span class="st pre">Preprint</span></p>
+          <p class="lk"><a href="https://arxiv.org/abs/2604.21888">arXiv</a><a href="https://arxiv.org/pdf/2604.21888">PDF</a></p>
+        </div>
+    </article>
+    <article class="pa">
+        <span class="yr">2025</span>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2510.27689">A Lovász-Kneser theorem for triangulations</a></h3>
+          <p class="au"><b>Anton Molnar</b>, Cosmin Pohoata, Michael Zheng, Daniel G. Zhu</p>
+          <p class="ve">arXiv:2510.27689<span class="st pre">Preprint</span></p>
+          <p class="lk"><a href="https://arxiv.org/abs/2510.27689">arXiv</a><a href="https://arxiv.org/pdf/2510.27689">PDF</a><a href="https://www.youtube.com/watch?v=l9YGIWVB2LM">Talk video</a></p>
+        </div>
+    </article>
+    <figure class="fg">
+      <div class="fig" id="fig"><svg id="sv" role="img" aria-label="An octagon drawn with two triangulations, one blue and one pink, that share no diagonal"></svg></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band talks" id="talks">
+  <div class="wrap pw">
+    <h2>Talks</h2>
+    <article class="pa">
+      <span class="yr">Online</span>
+      <div>
+        <h3><a href="https://www.youtube.com/watch?v=l9YGIWVB2LM">A Lovász-Kneser theorem for triangulations</a></h3>
+        <p class="ve">NYC Geometry Seminar</p>
+        <p class="lk"><a href="https://www.youtube.com/watch?v=l9YGIWVB2LM">Watch on YouTube</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.talks{background:var(--blush)}
+.talks .pa,.talks .pw>h2+.pa{border-color:var(--line)}
+.talks .yr{color:var(--b)}
+</style>
+<style>
+.ft{background:var(--band);color:#fff}
+.fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:16px 40px;align-items:end}
+.ft p{margin:0}
+.fn{font:600 clamp(28px,3.4vw,36px)/1.05 "STIX Two Text",Georgia,serif;letter-spacing:-.02em}
+.ft a{color:#fff}
+.ft .sm{font-size:15px;color:rgba(255,255,255,.82)}
+</style>
+<footer class="band ft">
+  <div class="wrap fw">
+    <p class="fn">Anton Molnar</p>
+    <p>Department of Mathematics<br>Emory University, Atlanta, Georgia</p>
+    <p class="sm">Updated December 2026<br><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const n = 8;
+  const fig = document.getElementById('fig');
+  const sv = document.getElementById('sv');
+  const cp = document.getElementById('cp');
+  const em = document.getElementById('em');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // A random triangulation of the convex n-gon, as a set of diagonals "i-j" (i<j).
+  const randTri = () => {
+    const d = new Set();
+    const go = (i, j) => {
+      if (j - i < 2) return;
+      const k = i + 1 + Math.floor(Math.random() * (j - i - 1));
+      if (k - i > 1) d.add(i + '-' + k);
+      if (j - k > 1) d.add(k + '-' + j);
+      go(i, k);
+      go(k, j);
+    };
+    go(0, n - 1);
+    return d;
+  };
+  const disjoint = (p, q) => { for (const x of p) if (q.has(x)) return false; return true; };
+  const neighbour = t => {
+    for (let i = 0; i < 5000; i++) { const c = randTri(); if (disjoint(t, c)) return c; }
+    return randTri();
+  };
+
+  let older = randTri();
+  let newer = neighbour(older);
+  let par = 0;
+
+  const draw = anim => {
+    const W = fig.clientWidth, H = fig.clientHeight;
+    if (!W || !H) return;
+    const r = Math.min(W, H) / 2 - 18, cx = W / 2, cy = H / 2;
+    const pt = i => {
+      const a = -Math.PI / 2 + Math.PI / n + 2 * Math.PI * i / n;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    };
+    const P = Array.from({ length: n }, (_, i) => pt(i));
+    const lines = (t, cls, isNew) => [...t].map(key => {
+      const [i, j] = key.split('-').map(Number);
+      const [x1, y1] = P[i], [x2, y2] = P[j];
+      const l = Math.hypot(x2 - x1, y2 - y1).toFixed(1);
+      return '<line class="d ' + cls + (isNew ? ' new' : '') + '" style="--l:' + l + '" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>';
+    }).join('');
+    const poly = '<polygon class="pg" points="' + P.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>';
+    const dots = P.map(p => '<circle class="vx" r="6.5" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '"/>').join('');
+    sv.innerHTML = '<circle class="disc" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r + 14).toFixed(1) + '"/>' + lines(older, 'c' + (par % 2), false) + lines(newer, 'c' + ((par + 1) % 2), anim) + poly + dots;
+  };
+
+  const step = () => {
+    older = newer;
+    newer = neighbour(older);
+    par++;
+    draw(!rm.matches);
+  };
+
+  let timer = null;
+  const auto = () => {
+    clearInterval(timer);
+    timer = null;
+    if (!rm.matches) timer = setInterval(() => { if (!document.hidden) step(); }, 4200);
+  };
+
+  cp.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('anton.molnar@emory.edu');
+      cp.textContent = 'Copied';
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents(em);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      cp.textContent = 'Selected';
+    }
+    setTimeout(() => { cp.textContent = 'Copy'; }, 1800);
+  });
+
+  const figObserver = new ResizeObserver(() => draw(false));
+  figObserver.observe(fig);
+  draw(false);
+  auto();
+  rm.addEventListener('change', auto);
+}
+</script>
+</body>
+</html>
